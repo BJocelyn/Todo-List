@@ -6,7 +6,7 @@ import Logon from './features/Logon';
 import TodosPage from './features/Todos/TodosPage';
 
 function App() {
-  const [email, setEmail] = useState('');
+  const [, setEmail] = useState('');
   const [token, setToken] = useState('');
 
   return (
@@ -30,4 +30,3 @@ function App() {
 }
 
 export default App;
-
