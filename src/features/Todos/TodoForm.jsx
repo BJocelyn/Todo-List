@@ -1,4 +1,3 @@
-
 import { useState, useRef } from 'react';
 import TextInputWithLabel from '../../shared/TextInputWithLabel';
 import { isValidTodoTitle } from '../../utils/TodoValidation';
