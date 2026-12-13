@@ -1,42 +1,26 @@
 import { useState } from 'react';
+import { useAuth } from '../contexts/useAuth';
 
-function Logon({ onSetEmail, onSetToken }) {
+function Logon() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState('');
   const [isLoggingOn, setIsLoggingOn] = useState(false);
 
+  const { login } = useAuth();
+
   async function handleSubmit(event) {
     event.preventDefault();
 
-    setIsLoggingOn(true);
     setAuthError('');
+    setIsLoggingOn(true);
 
     try {
-      const response = await fetch('/api/users/logon', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        credentials: 'include',
-        body: JSON.stringify({
-          email,
-          password,
-        }),
-      });
+      const result = await login(email, password);
 
-      const data = await response.json();
-
-      if (response.status === 200 && data.email && data.csrfToken) {
-        onSetEmail(data.email);
-        onSetToken(data.csrfToken);
-      } else {
-        setAuthError(
-          `Authentication failed: ${data?.message || 'Please check your credentials.'}`
-        );
+      if (!result.success) {
+        setAuthError(result.error);
       }
-    } catch (error) {
-      setAuthError(`Error: ${error.name} | ${error.message}`);
     } finally {
       setIsLoggingOn(false);
     }
@@ -44,37 +28,31 @@ function Logon({ onSetEmail, onSetToken }) {
 
   return (
     <main>
-      <h2>Log On</h2>
+      <h2>Log in</h2>
 
-      {authError && (
-        <p role="alert">{authError}</p>
-      )}
+      {authError && <p role="alert">{authError}</p>}
 
       <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="email">Email:</label>
-          <input
-            id="email"
-            type="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            required
-          />
-        </div>
+        <label htmlFor="email">Email:</label>
+        <input
+          id="email"
+          type="email"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          required
+        />
 
-        <div>
-          <label htmlFor="password">Password:</label>
-          <input
-            id="password"
-            type="password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            required
-          />
-        </div>
+        <label htmlFor="password">Password:</label>
+        <input
+          id="password"
+          type="password"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          required
+        />
 
         <button type="submit" disabled={isLoggingOn}>
-          {isLoggingOn ? 'Logging in...' : 'Log On'}
+          {isLoggingOn ? 'Logging in...' : 'Log in'}
         </button>
       </form>
     </main>
