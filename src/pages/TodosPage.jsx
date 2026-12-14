@@ -1,18 +1,24 @@
-import { useEffect } from 'react';
-import TodoForm from './TodoForm';
-import TodoList from './TodoList/TodoList';
-import SortBy from '../../shared/SortBy';
-import FilterInput from '../../shared/FilterInput';
-import useDebounce from '../../utils/useDebounce';
+import { useEffect, useReducer } from 'react';
+import { useSearchParams } from 'react-router';
+
+import TodoForm from '../features/Todos/TodoForm';
+import TodoList from '../features/Todos/TodoList/TodoList';
+import SortBy from '../shared/SortBy';
+import FilterInput from '../shared/FilterInput';
+import StatusFilter from '../shared/StatusFilter';
+import useDebounce from '../utils/useDebounce';
+
 import {
   todoReducer,
   initialTodoState,
   TODO_ACTIONS,
-} from '../../reducers/todoReducer';
-import { useReducer } from 'react';
-import { useAuth } from '../../contexts/useAuth';
+} from '../reducers/todoReducer';
+
+import { useAuth } from '../contexts/useAuth';
 
 function TodosPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+
   const [state, dispatch] = useReducer(
     todoReducer,
     initialTodoState
@@ -20,6 +26,7 @@ function TodosPage() {
 
   const {
     todoList,
+    pagination,
     error,
     filterError,
     isTodoListLoading,
@@ -31,6 +38,19 @@ function TodosPage() {
 
   const { token } = useAuth();
 
+  // Read filters and pagination from URL
+  const statusFilter = searchParams.get('status') || 'all';
+
+  const pageParam = parseInt(searchParams.get('page') ?? '0', 10);
+  const limitParam = parseInt(searchParams.get('limit') ?? '99', 10);
+
+  const page = Number.isFinite(pageParam) && pageParam >= 0
+    ? pageParam
+    : 0;
+
+  const limit = Number.isFinite(limitParam) && limitParam > 0
+    ? limitParam
+    : 99;
   const debouncedFilterTerm = useDebounce(filterTerm, 300);
 
   // Fetch todos from the API
@@ -42,7 +62,12 @@ function TodosPage() {
         const paramsObject = {
           sortBy,
           sortDirection,
-          limit: 100,
+
+          // React uses zero-based pages.
+          // The API uses one-based pages.
+          page: String(page + 1),
+
+          limit: String(limit),
         };
 
         if (debouncedFilterTerm) {
@@ -70,15 +95,21 @@ function TodosPage() {
 
         dispatch({
           type: TODO_ACTIONS.FETCH_SUCCESS,
-          payload: { todos: data.tasks },
+          payload: {
+            todos: data.tasks,
+            pagination: data.pagination,
+          },
         });
       } catch (error) {
         dispatch({
           type: TODO_ACTIONS.FETCH_ERROR,
           payload: {
-            message: `Error ${debouncedFilterTerm || sortBy !== 'createdAt' || sortDirection !== 'desc'
-              ? 'filtering/sorting todos'
-              : 'fetching todos'
+            message: `Error ${
+              debouncedFilterTerm ||
+              sortBy !== 'createdAt' ||
+              sortDirection !== 'desc'
+                ? 'filtering/sorting todos'
+                : 'fetching todos'
             }: ${error.message}`,
             isFilterError:
               Boolean(debouncedFilterTerm) ||
@@ -92,7 +123,27 @@ function TodosPage() {
     if (token) {
       fetchTodos();
     }
-  }, [token, sortBy, sortDirection, debouncedFilterTerm, dataVersion]);
+  }, [
+    token,
+    sortBy,
+    sortDirection,
+    debouncedFilterTerm,
+    dataVersion,
+    page,
+    limit,
+  ]);
+
+  // Handle pagination
+  const handlePageChange = (nextPage) => {
+    const safePage = Math.max(0, nextPage);
+
+    const nextParams = new URLSearchParams(searchParams);
+
+    nextParams.set('page', String(safePage));
+    nextParams.set('limit', String(limit));
+
+    setSearchParams(nextParams);
+  };
 
   // Add todo
   async function addTodo(todoTitle) {
@@ -150,15 +201,18 @@ function TodosPage() {
     }
   }
 
-  // Complete todo
-  async function completeTodo(id) {
+  // Complete or uncomplete todo
+  async function completeTodo(id, nextIsCompleted) {
     const originalTodo = todoList.find((todo) => todo.id === id);
 
     if (!originalTodo) return;
 
     dispatch({
       type: TODO_ACTIONS.COMPLETE_TODO_START,
-      payload: { id },
+      payload: {
+        id,
+        isCompleted: nextIsCompleted,
+      },
     });
 
     try {
@@ -169,14 +223,18 @@ function TodosPage() {
           'X-CSRF-TOKEN': token,
         },
         credentials: 'include',
-        body: JSON.stringify({ isCompleted: true }),
+        body: JSON.stringify({
+          isCompleted: nextIsCompleted,
+        }),
       });
 
       if (!response.ok) {
-        throw new Error('Failed to complete todo.');
+        throw new Error('Failed to update todo status.');
       }
 
-      dispatch({ type: TODO_ACTIONS.COMPLETE_TODO_SUCCESS });
+      dispatch({
+        type: TODO_ACTIONS.COMPLETE_TODO_SUCCESS,
+      });
     } catch (error) {
       dispatch({
         type: TODO_ACTIONS.COMPLETE_TODO_ERROR,
@@ -219,7 +277,9 @@ function TodosPage() {
         throw new Error('Failed to update todo.');
       }
 
-      dispatch({ type: TODO_ACTIONS.UPDATE_TODO_SUCCESS });
+      dispatch({
+        type: TODO_ACTIONS.UPDATE_TODO_SUCCESS,
+      });
     } catch (error) {
       dispatch({
         type: TODO_ACTIONS.UPDATE_TODO_ERROR,
@@ -238,7 +298,9 @@ function TodosPage() {
           <p>{error}</p>
           <button
             type="button"
-            onClick={() => dispatch({ type: TODO_ACTIONS.CLEAR_ERROR })}
+            onClick={() =>
+              dispatch({ type: TODO_ACTIONS.CLEAR_ERROR })
+            }
           >
             Clear Error
           </button>
@@ -251,14 +313,18 @@ function TodosPage() {
 
           <button
             type="button"
-            onClick={() => dispatch({ type: TODO_ACTIONS.CLEAR_FILTER_ERROR })}
+            onClick={() =>
+              dispatch({ type: TODO_ACTIONS.CLEAR_FILTER_ERROR })
+            }
           >
             Clear Filter Error
           </button>
 
           <button
             type="button"
-            onClick={() => dispatch({ type: TODO_ACTIONS.RESET_FILTERS })}
+            onClick={() =>
+              dispatch({ type: TODO_ACTIONS.RESET_FILTERS })
+            }
           >
             Reset Filters
           </button>
@@ -284,6 +350,8 @@ function TodosPage() {
         }
       />
 
+      <StatusFilter />
+
       <FilterInput
         filterTerm={filterTerm}
         onFilterChange={(newTerm) =>
@@ -301,7 +369,28 @@ function TodosPage() {
         onCompleteTodo={completeTodo}
         onUpdateTodo={updateTodo}
         dataVersion={dataVersion}
+        statusFilter={statusFilter}
       />
+
+      <div>
+        <button
+          type="button"
+          onClick={() => handlePageChange(page - 1)}
+          disabled={!pagination?.hasPrev}
+        >
+          Previous
+        </button>
+
+        <span>Page {page + 1}</span>
+
+        <button
+          type="button"
+          onClick={() => handlePageChange(page + 1)}
+          disabled={!pagination?.hasNext}
+        >
+          Next
+        </button>
+      </div>
     </main>
   );
 }

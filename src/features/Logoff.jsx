@@ -1,8 +1,10 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 import { useAuth } from '../contexts/useAuth';
 
 function Logoff() {
   const { logout } = useAuth();
+  const navigate = useNavigate();
 
   const [isLoggingOff, setIsLoggingOff] = useState(false);
   const [logoutError, setLogoutError] = useState('');
@@ -16,6 +18,8 @@ function Logoff() {
 
       if (!result.success) {
         setLogoutError(result.error);
+      } else {
+        navigate('/login', { replace: true });
       }
     } finally {
       setIsLoggingOff(false);
