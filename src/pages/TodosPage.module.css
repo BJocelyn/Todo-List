@@ -1,0 +1,157 @@
+.page {
+  width: min(100% - 40px, 1000px);
+  margin: 0 auto;
+  padding: 40px 0 56px;
+}
+
+.managementCard {
+  padding: 30px;
+  margin-bottom: 36px;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-soft);
+}
+
+.sectionTitle {
+  margin: 0 0 22px;
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.searchSection {
+  margin-bottom: 30px;
+}
+
+.organizeSection {
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+.subsectionTitle {
+  margin: 0 0 10px;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.filterLabel {
+  margin: 0 0 14px;
+  color: var(--color-text-light);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.controls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.todoSection {
+  margin-top: 36px;
+}
+
+.todoSection .sectionTitle {
+  margin-bottom: 18px;
+}
+
+.loadingMessage {
+  margin: 20px 0;
+  text-align: center;
+  color: var(--color-text-light);
+}
+
+.errorMessage {
+  margin: 18px 0;
+  padding: 16px 20px;
+
+  color: var(--color-error);
+  background-color: #f8eaea;
+  border: 1px solid #e6c9c9;
+  border-radius: var(--radius-medium);
+}
+
+.errorMessage p {
+  margin-top: 0;
+}
+
+.errorMessage button {
+  min-height: 44px;
+  min-width: 44px;
+  margin: 4px 8px 4px 0;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+
+  margin-top: 38px;
+}
+
+.pageButton {
+  min-height: 44px;
+  min-width: 44px;
+
+  padding: 10px 20px;
+
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-secondary);
+  border-radius: var(--radius-pill);
+
+  font-weight: 600;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.pageButton:hover:not(:disabled) {
+  color: #fffdf7;
+  background-color: var(--color-primary);
+}
+
+.pageButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pageNumber {
+  min-width: 76px;
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .page {
+    width: min(100% - 24px, 1000px);
+    padding-top: 26px;
+  }
+
+  .managementCard {
+    padding: 20px;
+  }
+
+  .controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .controls > * {
+    width: 100%;
+  }
+
+  .pagination {
+    gap: 9px;
+  }
+}

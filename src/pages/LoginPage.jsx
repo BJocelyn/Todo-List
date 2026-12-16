@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router';
 import { useAuth } from '../contexts/useAuth';
+import styles from './LoginPage.module.css';
 
 function LoginPage() {
   const [email, setEmail] = useState('');
@@ -13,10 +14,8 @@ function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Get the page the user originally wanted to visit
   const from = location.state?.from?.pathname || '/todos';
 
-  // Redirect authenticated users
   useEffect(() => {
     if (isAuthenticated) {
       navigate(from, { replace: true });
@@ -41,34 +40,50 @@ function LoginPage() {
   }
 
   return (
-    <main>
-      <h2>Log in</h2>
+    <main className={styles.loginPage}>
+      <section className={styles.loginCard}>
+        <h2 className={styles.title}>Log In</h2>
 
-      {authError && <p role="alert">{authError}</p>}
+        {authError && (
+          <p className={styles.error} role="alert">
+            {authError}
+          </p>
+        )}
 
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="email">Email:</label>
-        <input
-          id="email"
-          type="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          required
-        />
+        <form className={styles.form} onSubmit={handleSubmit}>
+          <div className={styles.inputGroup}>
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              required
+            />
+          </div>
 
-        <label htmlFor="password">Password:</label>
-        <input
-          id="password"
-          type="password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          required
-        />
+          <div className={styles.inputGroup}>
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              required
+            />
+          </div>
 
-        <button type="submit" disabled={isLoggingOn}>
-          {isLoggingOn ? 'Logging in...' : 'Log in'}
-        </button>
-      </form>
+          <button
+            className={styles.loginButton}
+            type="submit"
+            disabled={isLoggingOn}
+          >
+            {isLoggingOn ? 'Logging in...' : 'Log In'}
+          </button>
+        </form>
+      </section>
     </main>
   );
 }

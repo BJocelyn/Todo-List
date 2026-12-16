@@ -1,3 +1,5 @@
+import styles from './SortBy.module.css';
+
 function SortBy({
   sortBy,
   sortDirection,
@@ -5,9 +7,9 @@ function SortBy({
   onSortDirectionChange,
 }) {
   return (
-    <div>
-      <div>
-        <label htmlFor="sortBy">Sort by:</label>
+    <div className={styles.sortContainer}>
+      <div className={styles.controlGroup}>
+        <label htmlFor="sortBy">Sort by</label>
 
         <select
           id="sortBy"
@@ -19,8 +21,8 @@ function SortBy({
         </select>
       </div>
 
-      <div>
-        <label htmlFor="sortDirection">Order:</label>
+      <div className={styles.controlGroup}>
+        <label htmlFor="sortDirection">Order</label>
 
         <select
           id="sortDirection"

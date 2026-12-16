@@ -1,14 +1,15 @@
 import { NavLink } from 'react-router';
 import { useAuth } from '../contexts/useAuth';
+import styles from './Navigation.module.css';
 
 function Navigation() {
   const { isAuthenticated } = useAuth();
 
   const getNavLinkClass = ({ isActive }) =>
-    isActive ? 'active-link' : '';
+    isActive ? `${styles.navLink} ${styles.activeLink}` : styles.navLink;
 
   return (
-    <nav>
+    <nav className={styles.navigation} aria-label="Main navigation">
       <NavLink to="/" className={getNavLinkClass}>
         Home
       </NavLink>
