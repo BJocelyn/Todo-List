@@ -1,0 +1,148 @@
+.todoItem {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 22px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.todoItem::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: var(--color-secondary);
+}
+
+.todoItem:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(38, 53, 45, 0.1);
+}
+
+.todoContent {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.checkbox {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.todoTitle {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.completed .todoTitle {
+  color: var(--color-text-light);
+  text-decoration: line-through;
+}
+
+.editButton,
+.saveButton,
+.cancelButton {
+  min-height: 44px;
+  padding: 9px 19px;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.editButton,
+.saveButton {
+  color: #fffdf7;
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.editButton:hover,
+.saveButton:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.cancelButton {
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-secondary);
+}
+
+.cancelButton:hover {
+  background: var(--color-surface-alt);
+}
+
+.saveButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.editForm :global(label) {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--color-primary-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.editForm :global(input:not([type="checkbox"])) {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 17px;
+  color: var(--color-text);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  outline: none;
+}
+
+.editForm :global(input:not([type="checkbox"]):focus) {
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 3px rgba(130, 148, 122, 0.15);
+}
+
+.editActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 500px) {
+  .todoItem {
+    padding: 15px 16px;
+  }
+
+  .todoContent {
+    gap: 11px;
+  }
+
+  .todoTitle {
+    font-size: 0.88rem;
+  }
+
+  .editButton,
+  .saveButton,
+  .cancelButton {
+    padding: 9px 14px;
+  }
+}

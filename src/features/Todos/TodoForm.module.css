@@ -1,0 +1,56 @@
+.todoForm {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: nowrap;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.todoForm > *:first-child {
+  flex: 1;
+  min-width: 120px;
+}
+
+.addButton {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 10px 18px;
+
+  color: #fffdf7;
+  background-color: var(--color-primary);
+
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.addButton:hover:not(:disabled) {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-1px);
+}
+
+.addButton:disabled {
+  opacity: 0.5;
+}
+
+@media (max-width: 650px) {
+  .todoForm {
+    flex-wrap: wrap;
+  }
+
+  .todoForm > *:first-child {
+    flex-basis: 100%;
+  }
+
+  .addButton {
+    width: 100%;
+  }
+}

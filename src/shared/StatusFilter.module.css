@@ -1,0 +1,43 @@
+.filterContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.filterContainer label {
+  color: var(--color-text-light);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.filterContainer select {
+  min-height: 44px;
+  padding: 9px 34px 9px 16px;
+
+  color: var(--color-primary-dark);
+  background-color: var(--color-surface-alt);
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  cursor: pointer;
+  outline: none;
+}
+
+.filterContainer select:hover {
+  border-color: var(--color-secondary);
+}
+
+.filterContainer select:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .filterContainer select {
+    width: 100%;
+  }
+}

@@ -1,0 +1,151 @@
+.profilePage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 55px 24px 70px;
+}
+
+.title {
+  width: 100%;
+  margin: 0 0 25px;
+
+  color: var(--color-primary-dark);
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 105px;
+  height: 105px;
+  margin-bottom: 42px;
+
+  color: #fffdf7;
+  background-color: var(--color-primary);
+
+  border: 5px solid #dce2d3;
+  border-radius: 50%;
+
+  box-shadow: var(--shadow-soft);
+}
+
+.emblem span {
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  font-weight: 600;
+}
+
+.section {
+  width: 100%;
+  margin-bottom: 42px;
+  padding: 30px 36px;
+
+  background-color: #e5e7d8;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+
+  box-shadow: var(--shadow-soft);
+}
+
+.sectionTitle {
+  margin: 0 0 24px;
+
+  color: var(--color-primary-dark);
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.infoLabel {
+  margin: 0 0 8px;
+
+  color: var(--color-primary-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.email {
+  margin: 0;
+
+  color: var(--color-text);
+  font-size: 1rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.stats p {
+  margin: 0;
+
+  color: var(--color-text);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.stats strong {
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+
+.message {
+  margin: 0;
+  color: var(--color-text-light);
+  text-align: center;
+}
+
+.error {
+  margin: 0;
+  color: var(--color-error);
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .profilePage {
+    padding: 38px 16px 50px;
+  }
+
+  .title {
+    font-size: 1.9rem;
+  }
+
+  .emblem {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 32px;
+  }
+
+  .emblem span {
+    font-size: 2.2rem;
+  }
+
+  .section {
+    padding: 24px 18px;
+    margin-bottom: 32px;
+  }
+
+  .sectionTitle {
+    font-size: 1.3rem;
+  }
+
+  .email,
+  .stats p {
+    font-size: 0.88rem;
+  }
+}

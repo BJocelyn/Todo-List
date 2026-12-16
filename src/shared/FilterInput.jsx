@@ -1,11 +1,16 @@
+import styles from './FilterInput.module.css';
+
 function FilterInput({ filterTerm, onFilterChange }) {
   return (
-    <div>
-      <label htmlFor="filterInput">Search todos:</label>
+    <div className={styles.searchContainer}>
+      <label className={styles.searchLabel} htmlFor="filterInput">
+        Search todos
+      </label>
 
       <input
+        className={styles.searchInput}
         id="filterInput"
-        type="text"
+        type="search"
         value={filterTerm}
         onChange={(event) => onFilterChange(event.target.value)}
         placeholder="Search by title..."

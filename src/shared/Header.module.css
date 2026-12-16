@@ -1,0 +1,82 @@
+.titleBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  padding: 16px 24px;
+
+  background-color: rgba(245, 242, 233, 0.97);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.title {
+  margin: 0;
+
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -1px;
+
+  color: var(--color-primary-dark);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 32px;
+
+  background-color: var(--color-primary);
+  border-bottom: 1px solid var(--color-primary-dark);
+
+  gap: 12px;
+}
+
+.userSection {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.welcome {
+  margin: 0;
+  color: #f5f2e9;
+  font-size: 0.85rem;
+}
+
+.welcome span {
+  color: #fffdf7;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .titleBar {
+    padding: 13px 12px;
+  }
+
+  .title {
+    font-size: 1.7rem;
+  }
+
+  .header {
+    justify-content: center;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .userSection {
+    justify-content: center;
+    gap: 8px;
+  }
+}

@@ -1,4 +1,5 @@
 import { useSearchParams } from 'react-router';
+import styles from './StatusFilter.module.css';
 
 function StatusFilter() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -7,7 +8,6 @@ function StatusFilter() {
 
   function handleStatusChange(event) {
     const newStatus = event.target.value;
-
     const newSearchParams = new URLSearchParams(searchParams);
 
     if (newStatus === 'all') {
@@ -16,10 +16,8 @@ function StatusFilter() {
       newSearchParams.set('status', newStatus);
     }
 
-    // Reset pagination when the filter changes
     newSearchParams.set('page', '0');
 
-    // Use 99 as the default limit
     if (!newSearchParams.has('limit')) {
       newSearchParams.set('limit', '99');
     }
@@ -28,8 +26,8 @@ function StatusFilter() {
   }
 
   return (
-    <div>
-      <label htmlFor="status-filter">Filter by status:</label>
+    <div className={styles.filterContainer}>
+      <label htmlFor="status-filter">Status</label>
 
       <select
         id="status-filter"

@@ -1,0 +1,18 @@
+.todoList {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  width: 100%;
+  margin: 0;
+  padding: 0 0 25px;
+  list-style: none;
+}
+
+.emptyMessage {
+  padding: 24px;
+  color: var(--color-text-light);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-large);
+  text-align: center;
+}

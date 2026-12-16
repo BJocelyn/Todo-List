@@ -1,12 +1,15 @@
 import { useMemo } from 'react';
 import TodoListItem from './TodoListItem';
+import styles from './TodoList.module.css';
 
 function TodoList({
   todoList,
   onCompleteTodo,
   onUpdateTodo,
+  onDeleteTodo,
   dataVersion,
   statusFilter,
+  filterTerm,
 }) {
   const filteredTodoList = useMemo(() => {
     let filteredTodos;
@@ -20,10 +23,8 @@ function TodoList({
         filteredTodos = todoList.filter((todo) => !todo.isCompleted);
         break;
 
-      case 'all':
       default:
         filteredTodos = todoList;
-        break;
     }
 
     return {
@@ -33,14 +34,16 @@ function TodoList({
   }, [todoList, dataVersion, statusFilter]);
 
   return (
-    <ul>
+    <ul className={styles.todoList}>
       {filteredTodoList.todos.length === 0 ? (
-        <li>
-          {statusFilter === 'completed'
-            ? 'No completed todos yet.'
-            : statusFilter === 'active'
-              ? 'No active todos. Great job!'
-              : 'No todos yet. Add your first todo!'}
+        <li className={styles.emptyMessage}>
+          {filterTerm.trim()
+            ? 'No todos match your search. Try another keyword.'
+            : statusFilter === 'completed'
+              ? 'No completed todos yet.'
+              : statusFilter === 'active'
+                ? 'No active todos. Great job!'
+                : 'No todos yet. Add your first todo!'}
         </li>
       ) : (
         filteredTodoList.todos.map((todo) => (
@@ -49,6 +52,7 @@ function TodoList({
             todo={todo}
             onCompleteTodo={onCompleteTodo}
             onUpdateTodo={onUpdateTodo}
+            onDeleteTodo={onDeleteTodo}
           />
         ))
       )}
