@@ -1,4 +1,3 @@
-
 export const TODO_ACTIONS = {
   // Fetch
   FETCH_START: 'FETCH_START',
@@ -30,6 +29,7 @@ export const TODO_ACTIONS = {
 
 export const initialTodoState = {
   todoList: [],
+  pagination: null,
   error: '',
   filterError: '',
   isTodoListLoading: false,
@@ -54,6 +54,7 @@ export function todoReducer(state, action) {
       return {
         ...state,
         todoList: action.payload.todos,
+        pagination: action.payload.pagination ?? state.pagination,
         isTodoListLoading: false,
         error: '',
         filterError: '',
@@ -102,7 +103,10 @@ export function todoReducer(state, action) {
         ...state,
         todoList: state.todoList.map((todo) =>
           todo.id === action.payload.id
-            ? { ...todo, isCompleted: true }
+            ? {
+                ...todo,
+                isCompleted: action.payload.isCompleted,
+              }
             : todo
         ),
         error: '',

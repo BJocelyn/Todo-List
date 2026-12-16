@@ -1,5 +1,6 @@
 import { useAuth } from '../contexts/useAuth';
 import Logoff from '../features/Logoff';
+import Navigation from '../components/Navigation';
 
 function Header() {
   const { isAuthenticated, email } = useAuth();
@@ -7,6 +8,8 @@ function Header() {
   return (
     <header>
       <h1>Todo List</h1>
+
+      <Navigation />
 
       {isAuthenticated && (
         <>

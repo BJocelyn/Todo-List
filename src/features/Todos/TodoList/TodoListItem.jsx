@@ -61,12 +61,12 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
           <input
             type="checkbox"
             checked={todo.isCompleted}
-            onChange={() => onCompleteTodo(todo.id)}
+            onChange={(event) =>
+              onCompleteTodo(todo.id, event.target.checked)
+            }
           />
 
-          <span onClick={handleEdit} role="button">
-            {todo.title}
-          </span>
+          <span>{todo.title}</span>
 
           <button type="button" onClick={handleEdit}>
             Edit
