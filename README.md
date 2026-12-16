@@ -59,8 +59,6 @@ The interface was designed with a focus on usability, accessibility, and respons
 
 ## Screenshots
 
-Screenshots of the application on desktop and mobile devices will be added here.
-
 ### Desktop View
 
 ![Todo List Desktop Screenshot](screenshots/desktop.png)
